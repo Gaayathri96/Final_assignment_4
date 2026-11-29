@@ -1,0 +1,46 @@
+Free slots for 'Haircut + Beard' on 2026-12-01: first evening slot 2026-12-01T17:00:00+05:30
+
+=== Output A: booking success ===
+POST /public/lotus-salon/bookings
+HTTP 201 Created
+{
+  "booking_id": "APT-20261201-2048",
+  "service": "Haircut + Beard",
+  "start_time": "2026-12-01T17:00:00+05:30",
+  "end_time": "2026-12-01T17:45:00+05:30",
+  "status": "booked",
+  "message": "Booking confirmed at Lotus Unisex Salon, Tue 1 Dec, 5:00 PM",
+  "whatsapp_link": "https://wa.me/919790098765?text=Hi%20Lotus%20Unisex%20Salon%2C%20I%20booked%20Haircut%20%2B%20Beard%20on%20Tue%201%20Dec%2C%205%3A00%20PM.%20Ref%20APT-20261201-2048.%20-%20Nandhini%20G"
+}
+
+=== Output B: two phones book 2026-12-01T17:45:00+05:30 at the same moment ===
+Phone 1: HTTP 409 Conflict {"error": "SLOT_TAKEN", "message": "This slot was just booked. Please pick another time."}
+Phone 2: HTTP 201 Created {"booking_id": "APT-20261201-2049", "service": "Haircut + Beard", "start_time": "2026-12-01T17:45:00+05:30", "end_time": "2026-12-01T18:30:00+05:30", "status": "booked", "message": "Booking confirmed at Lotus Unisex Salon, Tue 1 Dec, 5:45 PM"}
+
+=== Output C: owner dashboard ===
+LOTUS UNISEX SALON  |  Sun 29 Nov
+17 bookings   0 no-shows   Est. Rs 8,100
+TIME     CUSTOMER         SERVICE                STATUS
+09:30    Swathi N         Haircut + Beard        Completed
+10:15    Janani M         Haircut + Beard        Completed
+11:00    Sanjay T         Haircut                Completed
+11:30    Lakshmi S        Facial                 Completed
+12:15    Divya K          Beard Trim             Completed
+12:30    Dinesh K         Haircut + Beard        Completed
+13:15    Arun T           Haircut + Beard        Completed
+14:00    Nithya A         Hair Spa               Completed
+15:00    Meena A          Haircut                Completed
+15:30    Prakash G        Beard Trim             Completed
+15:45    Rahul P          Haircut + Beard        Completed
+16:45    Janani M         Beard Trim             Completed
+17:00    Nithya A         Beard Trim             Completed
+17:30    Swathi N         Facial                 Completed
+18:15    Dinesh K         Beard Trim             Completed
+18:30    Sanjay T         Beard Trim             Completed
+18:45    Hari K           Bridal Makeup Trial    Completed
+This month: 283 bookings | No-show rate 9% | Busiest day: Sunday | Revenue est. Rs 173,250
+
+=== Tenant isolation: logged in as Sunrise Physio, touching Lotus Salon data ===
+PATCH /appointments/2011 (Lotus's) -> HTTP 404 {'error': 'NOT_FOUND', 'message': 'Appointment not found'}
+GET /services/16 (Lotus's)       -> HTTP 404 {'error': 'NOT_FOUND', 'message': 'Service not found'}
+Sunrise's own list for 2026-11-29: 0 appointments, Lotus appointment ids visible to Sunrise: none

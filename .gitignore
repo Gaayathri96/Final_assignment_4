@@ -1,0 +1,27 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+
+# node
+node_modules/
+dist/
+
+# local reference copy of the template (has its own git repo)
+MicroSaaS-Template-Private/
+
+# os / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

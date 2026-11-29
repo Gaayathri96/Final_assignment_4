@@ -1,0 +1,31 @@
+# Local development stack: Postgres + API.  Usage:  docker compose up -d db   (DB only)
+#                                                   docker compose up --build  (DB + API)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-slotease}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-slotease}
+      POSTGRES_DB: ${POSTGRES_DB:-slotease}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-slotease}"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-slotease}:${POSTGRES_PASSWORD:-slotease}@db:5432/${POSTGRES_DB:-slotease}
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
